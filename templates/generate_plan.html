@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="utf-8" />
+    <title>Generate Plan</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+
+</head>
+<body>
+
+    <!-- ================= NAVBAR  ================= -->
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top " style="background-color:#016064;">
+        <a class="navbar-brand" href="/dashboard">
+            <img src="/static/images/chatbot1.png" height="75px">
+            <img src="/static/images/mealbuddy.png" height="75px">
+
+        </a>
+
+
+
+        <!-- MENU -->
+        <ul class="navbar-nav ms-auto d-flex flex-row gap-3">
+            <li class="nav-item"><a class="nav-link text-white" href="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/recipes">Recipes</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/generate_plan">Daily Plan</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/weekly_plan">Weekly Plan</a></li>
+            <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="/logout">Logout</a></li>
+        </ul>
+
+        </div>
+    </nav>
+
+    <main class="d-flex justify-content-center align-items-center" style="min-height:80vh;">
+        <div class="card shadow p-4" style="width: 100%; max-width: 450px;">
+
+            {% if error %}
+            <p class="text-danger text-center">{{ error }}</p>
+            {% endif %}
+
+
+            {% set selected_diet = request.args.get('diet') %}
+
+            <form method="post" action="/generate_plan">
+                <ul class="list-unstyled">
+
+                    <li class="mb-3">
+                        <label class="form-label">Target calories</label>
+                        <input type="number" class="form-control" name="target_calories" value="2000" />
+                    </li>
+
+                    <li class="mb-3">
+                        <label class="form-label fw-semibold">Diet Type</label>
+                        {% set selected_diet = request.args.get('diet') %}
+
+                        <select name="diet_type" class="form-select mb-3">
+
+                            <option value="">Any</option>
+
+                            <option value="anything"
+                                    {% if selected_diet=='anything' %}selected{% endif %}>
+                                Anything
+                            </option>
+
+                            <option value="keto"
+                                    {% if selected_diet=='keto' %}selected{% endif %}>
+                                Keto
+                            </option>
+
+                            <option value="paleo"
+                                    {% if selected_diet=='paleo' %}selected{% endif %}>
+                                Paleo
+                            </option>
+
+                            <option value="vegan"
+                                    {% if selected_diet=='vegan' %}selected{% endif %}>
+                                Vegan
+                            </option>
+
+                            <option value="vegetarian"
+                                    {% if selected_diet=='vegetarian' %}selected{% endif %}>
+                                Vegetarian
+                            </option>
+
+                            <option value="mediterranean"
+                                    {% if selected_diet=='mediterranean' %}selected{% endif %}>
+                                Mediterranean
+                            </option>
+
+                        </select>
+
+<li class="mb-3">
+                        <label class="form-label">Max cook time per recipe (minutes)</label>
+                        <input type="number" class="form-control" name="max_cook_time" />
+                    </li>
+
+                    <li class="text-center">
+                        <button type="submit" class="btn btn-success px-4">
+                            Generate
+                        </button>
+                    </li>
+
+                </ul>
+            </form>
+        </div>
+    </main>
+    {% include "chatbot.html" %}
+    <link rel="stylesheet" href="/static/css/chatbot.css">
+    <script src="/static/js/chatbot.js"></script>
+
+</body>
+</html>

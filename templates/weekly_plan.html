@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Weekly Meal Plan</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- MINI VIDEO POPUP CSS -->
+    <style>
+        .mini-video {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            height: 180px;
+            background: #000;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+            .mini-video iframe {
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+
+        .close-btn {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            font-size: 18px;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color:#016064;">
+        <a class="navbar-brand" href="/dashboard">
+            <img src="/static/images/chatbot1.png" height="75px">
+            <img src="/static/images/mealbuddy.png" height="75px">
+        </a>
+
+        <ul class="navbar-nav ms-auto d-flex flex-row gap-3">
+            <li class="nav-item"><a class="nav-link text-white" href="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/recipes">Recipes</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/generate_plan">Daily Plan</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/weekly_plan">Weekly Plan</a></li>
+            <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= MAIN ================= -->
+    <main class="container my-5">
+
+        <!-- FORM CARD -->
+        <div class="card shadow p-4 mb-5 mx-auto" style="max-width:700px; margin-top:80px;">
+            <h2 class="text-center mb-4">Weekly Meal Plan</h2>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Target Calories (per day)</label>
+                    <input type="number" name="target_calories" class="form-control" value="2000" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Diet Type</label>
+
+                    {% set selected_diet = request.args.get('diet') %}
+
+                    <select name="diet_type" class="form-select">
+
+                        <option value="">Any</option>
+
+                        <option value="anything" {% if selected_diet=='anything' %}selected{% endif %}>
+                            Anything
+                        </option>
+
+                        <option value="keto" {% if selected_diet=='keto' %}selected{% endif %}>
+                            Keto
+                        </option>
+
+                        <option value="paleo" {% if selected_diet=='paleo' %}selected{% endif %}>
+                            Paleo
+                        </option>
+
+                        <option value="vegan" {% if selected_diet=='vegan' %}selected{% endif %}>
+                            Vegan
+                        </option>
+
+                        <option value="vegetarian" {% if selected_diet=='vegetarian' %}selected{% endif %}>
+                            Vegetarian
+                        </option>
+
+                        <option value="mediterranean" {% if selected_diet=='mediterranean' %}selected{% endif %}>
+                            Mediterranean
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Max Cook Time (minutes)</label>
+                    <input type="number" name="max_cook_time" class="form-control" placeholder="30">
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary px-4">
+                        Generate Weekly Meal Plan
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- WEEKLY PLAN -->
+        {% if weekly_plan %}
+        {% for day, plan in weekly_plan.items() %}
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white fw-semibold">
+                {{ day }} — {{ weekly_calories[day] }} kcal
+            </div>
+
+            <div class="card-body">
+                <ul class="list-group">
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><b>Breakfast:</b> {{ plan.breakfast.name }}</span>
+                        {% if plan.breakfast.youtube_url %}
+                        <button class="btn btn-sm btn-danger"
+                                onclick="openVideo('{{ plan.breakfast.youtube_url }}')">
+                            ▶
+                        </button>
+                        {% endif %}
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><b>Lunch:</b> {{ plan.lunch.name }}</span>
+                        {% if plan.lunch.youtube_url %}
+                        <button class="btn btn-sm btn-danger"
+                                onclick="openVideo('{{ plan.lunch.youtube_url }}')">
+                            ▶
+                        </button>
+                        {% endif %}
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><b>Dinner:</b> {{ plan.dinner.name }}</span>
+                        {% if plan.dinner.youtube_url %}
+                        <button class="btn btn-sm btn-danger"
+                                onclick="openVideo('{{ plan.dinner.youtube_url }}')">
+                            ▶
+                        </button>
+                        {% endif %}
+                    </li>
+
+                </ul>
+            </div>
+
+
+        </div>
+
+
+
+        {% endfor %}
+
+
+
+        <div class="text-center mt-4">
+            <a href="/weekly_grocery" class="btn btn-success me-2">Weekly Grocery</a>
+            <a href="/weekly_cost" class="btn btn-warning">Cost & Substitutions</a>
+        </div>
+
+
+        {% endif %}
+        <div class="text-center my-4">
+            <h5>Rate Your Weekly Meal Plan</h5>
+
+            <div class="rating-stars" data-plan="weekly">
+                {% for i in range(1,6) %}
+                <span class="star" data-value="{{ i }}">★</span>
+                {% endfor %}
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MINI VIDEO POPUP -->
+    <div id="miniVideo" class="mini-video d-none">
+        <button class="close-btn" onclick="closeMiniVideo()">×</button>
+        <iframe id="videoFrame"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+
+    {% include "chatbot.html" %}
+    <link rel="stylesheet" href="/static/css/chatbot.css">
+    <script src="/static/js/chatbot.js"></script>
+
+    <!-- VIDEO SCRIPT -->
+    <script>
+        function openVideo(url) {
+            let videoId = "";
+
+            if (url.includes("watch?v=")) {
+                videoId = url.split("watch?v=")[1].split("&")[0];
+            } else if (url.includes("youtu.be/")) {
+                videoId = url.split("youtu.be/")[1];
+            } else {
+                window.open(url, "_blank");
+                return;
+            }
+
+            const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+
+            const iframe = document.getElementById("videoFrame");
+            const popup = document.getElementById("miniVideo");
+
+            iframe.src = embedUrl;
+            popup.classList.remove("d-none");
+
+            // 🔁 AUTO FALLBACK IF EMBED BLOCKED
+            setTimeout(() => {
+                try {
+                    if (!iframe.contentWindow || iframe.contentWindow.length === 0) {
+                        window.open(`https://www.youtube.com/watch?v=${videoId}`, "_blank");
+                    }
+                } catch (e) {
+                    window.open(`https://www.youtube.com/watch?v=${videoId}`, "_blank");
+                }
+            }, 2000);
+        }
+
+        function closeMiniVideo() {
+            document.getElementById("videoFrame").src = "";
+            document.getElementById("miniVideo").classList.add("d-none");
+        }
+
+
+
+
+
+
+
+document.querySelectorAll(".rating-stars").forEach(container => {
+    const stars = container.querySelectorAll(".star");
+    const planType = container.dataset.plan;
+
+    stars.forEach(star => {
+        star.addEventListener("mouseover", () => {
+            highlight(stars, star.dataset.value);
+        });
+
+        star.addEventListener("mouseout", () => {
+            clearHover(stars);
+        });
+
+        star.addEventListener("click", () => {
+            select(stars, star.dataset.value);
+            savePlanRating(planType, star.dataset.value);
+        });
+    });
+});
+
+function highlight(stars, value) {
+    stars.forEach(s =>
+        s.classList.toggle("hovered", s.dataset.value <= value)
+    );
+}
+
+function clearHover(stars) {
+    stars.forEach(s => s.classList.remove("hovered"));
+}
+
+function select(stars, value) {
+    stars.forEach(s =>
+        s.classList.toggle("selected", s.dataset.value <= value)
+    );
+}
+
+function savePlanRating(planType, rating) {
+    fetch("/rate_plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            plan_type: planType,
+            rating: rating
+        })
+    });
+}
+    </script>
+
+
+
+</body>
+</html>

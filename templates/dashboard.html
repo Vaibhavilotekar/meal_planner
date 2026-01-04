@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard | AI Meal Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background-color:#f6fbfb;">
+
+    <!-- ================= NAVBAR  ================= -->
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top " style="background-color:#016064;">
+        <a class="navbar-brand" href="/dashboard">
+            <img src="/static/images/chatbot1.png" height="75px">
+            <img src="/static/images/mealbuddy.png" height="75px">
+
+        </a>
+
+
+
+        <!-- MENU -->
+        <ul class="navbar-nav ms-auto d-flex flex-row gap-3">
+            <li class="nav-item"><a class="nav-link text-white" href="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/recipes">Recipes</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/generate_plan">Daily Plan</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/weekly_plan">Weekly Plan</a></li>
+            <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="/logout">Logout</a></li>
+        </ul>
+
+        </div>
+    </nav>
+
+
+
+    <!-- ================= SECTION 1 : HERO (PLANE IMAGE + TEXT) ================= -->
+    <section class="hero-section">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-md-6">
+                    <h1 class="fw-bold display-5">
+                        Put your diet <br>
+                        on <span style="color:#016064;">autopilot.</span>
+                    </h1>
+                    <p class="text-muted fs-5 mt-3">
+                        Create personalized meal plans based on your food preferences,
+                        calories, schedule, and budget. Reach your nutrition goals
+                        effortlessly with AI-powered planning.
+                    </p>
+                    <a href="/generate_plan" class="btn btn-lg text-white mt-3" style="background-color:#016064;">
+                        Create Meal Plan
+                    </a>
+                </div>
+                <div class="col-md-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 2 : DIET TYPES ================= -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4" style="color:#016064;">Preferred Diet</h2>
+
+        <div class="row text-center justify-content-center">
+
+            <!-- ANYTHING -->
+            <div class="col-md-4 mb-4">
+                <a href="/diets#anything" class="diet-card text-decoration-none text-dark d-block">
+                    <img src="/static/images/Anything.png" class="diet-icon">
+                    <p>Anything</p>
+                </a>
+            </div>
+
+            <!-- KETO -->
+            <div class="col-md-4 mb-4">
+                <a href="/diets#keto" class="diet-card text-decoration-none text-dark d-block">
+                    <img src="/static/images/keto.png" class="diet-icon">
+                    <p>Keto</p>
+                </a>
+            </div>
+
+            <!-- MEDITERRANEAN -->
+            <div class="col-md-4 mb-4">
+                <a href="/diets#mediterranean" class="diet-card text-decoration-none text-dark d-block">
+                    <img src="/static/images/mediterrain.png" class="diet-icon">
+                    <p>Mediterranean</p>
+                </a>
+            </div>
+
+            <!-- PALEO -->
+            <div class="col-md-4 mb-4">
+                <a href="/diets#paleo" class="diet-card text-decoration-none text-dark d-block">
+                    <img src="/static/images/paleo.png" class="diet-icon">
+                    <p>Paleo</p>
+                </a>
+            </div>
+
+            <!-- VEGAN -->
+            <div class="col-md-4 mb-4">
+                <a href="/diets#vegan" class="diet-card text-decoration-none text-dark d-block">
+                    <img src="/static/images/vegan.png" class="diet-icon">
+                    <p>Vegan</p>
+                </a>
+            </div>
+
+            <!-- VEGETARIAN -->
+            <div class="col-md-4 mb-4">
+                <a href="/diets#vegetarian" class="diet-card text-decoration-none text-dark d-block">
+                    <img src="/static/images/vegetarian.webp" class="diet-icon">
+                    <p>Vegetarian</p>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SECTION 3 : BENEFITS ================= -->
+    <section class="bg-white py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Eating smart has never been easier</h2>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5>Follow any eating style or create your own</h5>
+                    <p class="text-muted">
+                        Customize popular eating styles like vegan or paleo to match
+                        your personal needs and preferences.
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <h5>Reduce food waste</h5>
+                    <p class="text-muted">
+                        Planning ahead means less food going bad. Use what you already
+                        have efficiently.
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <h5>Take the anxiety out of picking what to eat</h5>
+                    <p class="text-muted">
+                        Decide meals in advance so you never worry about what to cook.
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <h5>Automatic grocery lists</h5>
+                    <p class="text-muted">
+                        Grocery lists update automatically based on your meal plans.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="/generate_plan" class="btn btn-lg text-white" style="background-color:#016064;">
+                    Create a Free Account →
+                </a>
+            </div>
+        </div>
+    </section>
+    {% include "chatbot.html" %}
+    <link rel="stylesheet" href="/static/css/chatbot.css">
+    <script src="/static/js/chatbot.js"></script>
+
+</body>
+</html>
+
+

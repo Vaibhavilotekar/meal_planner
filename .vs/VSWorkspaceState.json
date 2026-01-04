@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\config",
+    "\\data",
+    "\\modules",
+    "\\static",
+    "\\static\\css",
+    "\\static\\js",
+    "\\templates",
+    "\\venv"
+  ],
+  "SelectedNode": "\\requirements.txt",
+  "PreviewInSolutionExplorer": false
+}
